@@ -1,0 +1,46 @@
+<div class="container d-flex justify-content-center align-items-center vh-100">
+  <div class="card shadow-sm p-4" style="width: 100%; max-width: 400px; border-radius: 12px;">
+    
+    <div class="text-center mb-4">
+      <h3 class="fw-bold">Iniciar Sesión</h3>
+      <p class="text-muted small">Introduce tus datos para entrar</p>
+    </div>
+
+    <form (ngSubmit)="onLogin()">
+      <div class="mb-3">
+        <label for="email" class="form-label fw-semibold">Correo electrónico</label>
+        <input 
+          type="email" 
+          class="form-control" 
+          id="email" 
+          name="email"
+          [(ngModel)]="email" 
+          placeholder="nombre@correo.com" 
+          required>
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label fw-semibold">Contraseña</label>
+        <input 
+          type="password" 
+          class="form-control" 
+          id="password" 
+          name="password"
+          [(ngModel)]="password" 
+          placeholder="••••••••" 
+          required>
+      </div>
+
+      <div class="d-grid mt-4">
+        <button type="submit" class="btn btn-primary py-2 fw-semibold">
+          Entrar
+        </button>
+      </div>
+    </form>
+
+    <div class="text-center mt-3">
+      <small class="text-muted">¿No tienes cuenta? <a routerLink="/registro" class="text-decoration-none">Regístrate</a></small>
+    </div>
+
+  </div>
+</div>
