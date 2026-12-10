@@ -1,17 +1,17 @@
 <!--OPCION1-->
-<p>OPCION 1 -------</p>
+<!--<p>OPCION 1 -------</p>
 <p *ngFor="let task of tasks">
     <span *ngIf="task.status=='pending'">{{task.title}}</span>
-    <!--Si el estado es pending me muestra un span del el titulo-->
-</p> <!--genera un elemento p por cada elemento del array, hay que llamar al type.-->
+    Si el estado es pending me muestra un span del el titulo
+</p> genera un elemento p por cada elemento del array, hay que llamar al type.
 
-<!--OPCION2-->
+OPCION2
 <p>OPCION 2 --------</p>
 <ng-container *ngFor="let task of tasks">
     <p *ngIf="task.status=='pending'">{{task.title}}</p>
 </ng-container>
 
-<!--OPCION3-->
+OPCION3
 <p>OPCION 3 ---------</p>
 <ng-container *ngIf="tasks2!=undefined; else noTask">
 <ng-container *ngIf="tasks2.length>0; else noTask">
@@ -34,10 +34,170 @@
     <p>No existen tareas</p>
 </ng-template>
 
-<!--OPCION4-->
+OPCION4
 <p>OPCION 4 ----------</p>
 <ng-container *ngFor="let task of tasks">
     <ng-container *ngIf="task.status=='pending'">
         <p>{{task.title}}</p>
     </ng-container>
 </ng-container>
+-->
+
+<!--10/12/26-->
+<!--op 1-->
+<ng-container *ngIf="tasks.length > 0;else hay">
+<table border="2" >
+    <tr align="center">
+        <td>Estado</td>
+        <td>Titulo</td>
+    </tr>
+    <ng-container *ngFor="let task of tasks">
+    <tr>
+        <td>
+            {{task.status}}
+        </td>
+        <td>
+            {{task.title}}
+        </td> 
+           
+    </tr>    
+</ng-container> 
+   
+</table>
+</ng-container>
+
+<ng-template #hay>
+<p>NO HAY TAREAS</p>
+</ng-template>
+
+<br><br>
+<p>-----------------------</p>
+
+
+<!--op 2-->
+@if(tasks.length > 0){
+    <ul>
+        @for(task of tasks; track task.id){
+            <li>{{task.title}} - Estado: 
+                @switch(task.status){
+                    @case('pending'){
+                        <span>Pendiente</span>
+                    }
+                    @case('in-progress'){
+                        <span class="text-danger">en proceso</span>
+                    }
+                    @case('completed'){
+                        <span class="text-success">completado</span>
+                    }
+                }
+            </li>
+            
+        }
+    </ul>
+}
+<br><br>
+<p>-----------------------</p>
+
+<!--opc 3-->
+<ul>
+@for(task of tasks; track task.id){
+    
+    <li>{{task.title}} - Estado:
+    <span class="badge" [ngClass]="{
+    'bg-primary': task.status == 'pending',
+    'bg-danger': task.status == 'in-progress',
+    'bg-success': task.status == 'completed'}">{{task.status}}</span>
+    </li>
+}
+</ul>
+
+<!--el class funciona como clave valor de un estilo darle una clase-->
+<br><br>
+
+<p>-----------------------</p>
+
+<!--op 4
+
+el style sirve para darle estilo de css con clave valor,devuelve string
+-->
+
+
+@for(task of tasks; track task.id){
+    <li [ngStyle]="{'font-weight':obtenerformato(task)}">{{task.title}} - Estado:
+    <span class="badge" [ngClass]="{
+    'bg-primary': task.status == 'pending',
+    'bg-danger': task.status == 'in-progress',
+    'bg-success': task.status == 'completed'}">{{task.status}}</span>
+    </li>
+}
+
+<p>--------------</p>
+<!--TUBERIAS-->
+<br>
+<p>{{fecha | date}}</p>
+{{fecha | date:'dd/MM/yyyy'}}
+
+<p>RETO 6.1-----</p>
+
+<div class="container">
+
+  @if (tasks.length > 0) {
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th scope="col">Nombre</th>
+          <th scope="col">Descripcion</th>
+          <th scope="col">Prioridad</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Fecha Expiracion</th>
+          <th scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        @for (task of tasks; track task.id) {
+          <tr>
+            <td>{{ task.title }}</td>
+            <td>{{ task.description }}</td>
+
+            <td>
+              @switch (task.priority) {
+                @case ('high') {
+                  <span>Alta</span>
+                }
+                @case ('medium') {
+                  <span>Media</span>
+                }
+                @default {
+                  <span>Baja</span>
+                }
+              }
+            </td>
+
+            <td>
+              @switch (task.status) {
+                @case ('pending') {
+                  <span>Pendiente</span>
+                }
+                @case ('in-progress') {
+                  <span>En progreso</span>
+                }
+                @default {
+                  <span>Completada</span>
+                }
+              }
+            </td>
+            <td>{{ task.dueAt }}</td>
+            <td>acciones</td>
+          </tr>
+        }
+
+      </tbody>
+    </table>
+  } @else {
+    <div class="alert alert-info">
+      No hay tareas disponibles
+    </div>
+  }
+
+</div>

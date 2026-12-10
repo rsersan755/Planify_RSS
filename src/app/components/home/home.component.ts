@@ -61,9 +61,11 @@ export class HomeComponent {
   ];
 
 
-  obtenerNombreUsuario(){
-    return "ruben-serralbo-sanchez"
+  obtenerformato(task:Task){
+    return task.priority == 'high'?'bold':'normal'
   }
 
-
+  //TUBERIAS:
+  fecha = new Date()
+  
 }
