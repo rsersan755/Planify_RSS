@@ -156,39 +156,169 @@ el style sirve para darle estilo de css con clave valor,devuelve string
       <tbody>
 
         @for (task of tasks; track task.id) {
-          <tr>
+          <tr [ngStyle]="{'text-decoration:line-through': task.status == 'completed'}">
             <td>{{ task.title }}</td>
             <td>{{ task.description }}</td>
 
+            
+            
             <td>
-              @switch (task.priority) {
-                @case ('high') {
-                  <span>Alta</span>
-                }
-                @case ('medium') {
-                  <span>Media</span>
-                }
-                @default {
-                  <span>Baja</span>
-                }
-              }
+             
+              <span [ngClass]="{
+            'bi-arrow-up-circle-fill':(task.priority == 'low' || task.priority == 'medium') && task.status != 'completed',
+            'bi-arrow-down-circle-fill':(task.priority == 'high' || task.priority == 'medium') && task.status != 'completed'}"></span>
+             
+            
+             <span class="badge" [ngClass]="{
+              'bg-info': task.priority == 'low',
+              'bg-warning text-dark': task.priority == 'medium',
+              'bg-danger': task.priority == 'high'}">{{task.priority}}</span>
             </td>
 
-            <td>
-              @switch (task.status) {
-                @case ('pending') {
-                  <span>Pendiente</span>
-                }
-                @case ('in-progress') {
-                  <span>En progreso</span>
-                }
-                @default {
-                  <span>Completada</span>
-                }
-              }
+           
+            <td >
+                <span [ngClass]="{'bi-play-fill': task.status == 'pending',
+                'bi-check-lg': task.status == 'in-progress',
+                'bi-arrow-return-right': task.status == 'completed'}"></span>
+               
+                <span [ngClass]="{
+                'text-danger fw-bold': task.status == 'pending',
+                'text-primary fw-bold': task.status == 'in-progress',
+                'text-success fw-bold': task.status == 'completed'}">{{task.status}}</span> 
             </td>
             <td>{{ task.dueAt }}</td>
-            <td>acciones</td>
+            <td><i class="bi-pencil-square"></i>
+                <i class="bi-trash"></i></td>
+          </tr>
+        }
+
+      </tbody>
+    </table>
+  } @else {
+    <div class="alert alert-info">
+      No hay tareas disponibles
+    </div>
+  }
+
+</div>
+
+<p>RETO 6.2-------------------</p>
+
+<div class="container2">
+
+  @if (tasks2.length > 0) {
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th scope="col">Nombre</th>
+          <th scope="col">Descripcion</th>
+          <th scope="col">Prioridad</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Fecha Expiracion</th>
+          <th scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        @for (task of tasks2; track task.id) {
+          <tr [ngStyle]="{'text-decoration:line-through': task.status == 'completed'}">
+            <td>{{ task.title }}</td>
+            <td>{{ task.description }}</td>
+
+            
+            
+            <td>
+             
+              <span [ngClass]="{
+            'bi-arrow-up-circle-fill':(task.priority == 'low' || task.priority == 'medium') && task.status != 'completed',
+            'bi-arrow-down-circle-fill':(task.priority == 'high' || task.priority == 'medium') && task.status != 'completed'}"></span>
+             
+            
+             <span class="badge" [ngClass]="{
+              'bg-info': task.priority == 'low',
+              'bg-warning text-dark': task.priority == 'medium',
+              'bg-danger': task.priority == 'high'}">{{task.priority}}</span>
+            </td>
+
+           
+            <td >
+                <span [ngClass]="{'bi-play-fill': task.status == 'pending',
+                'bi-check-lg': task.status == 'in-progress',
+                'bi-arrow-return-right': task.status == 'completed'}"></span>
+               
+                <span [ngClass]="{
+                'text-danger fw-bold': task.status == 'pending',
+                'text-primary fw-bold': task.status == 'in-progress',
+                'text-success fw-bold': task.status == 'completed'}">{{task.status}}</span> 
+            </td>
+            <td>{{ task.dueAt }}</td>
+            <td><i class="bi-pencil-square"></i>
+                <i class="bi-trash"></i></td>
+          </tr>
+        }
+
+      </tbody>
+    </table>
+  } @else {
+    <div class="alert alert-info">
+      No hay tareas disponibles
+    </div>
+  }
+
+</div>
+
+<p>RETO 7.1----------------</p>
+
+<div class="container">
+
+  @if (tasks.length > 0) {
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th scope="col">Nombre</th>
+          <th scope="col">Descripcion</th>
+          <th scope="col">Prioridad</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Fecha Expiracion</th>
+          <th scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        @for (task of tasks; track task.id) {
+          <tr [ngStyle]="{'text-decoration:line-through': task.status == 'completed'}">
+            <td>{{ task.title | titlecase}}</td>
+            <td>{{ task.description | truncate }}</td>
+
+            
+            
+            <td>
+             
+              <span [ngClass]="{
+            'bi-arrow-up-circle-fill':(task.priority == 'low' || task.priority == 'medium') && task.status != 'completed',
+            'bi-arrow-down-circle-fill':(task.priority == 'high' || task.priority == 'medium') && task.status != 'completed'}"></span>
+             
+            
+             <span class="badge" [ngClass]="{
+              'bg-info': task.priority == 'low',
+              'bg-warning text-dark': task.priority == 'medium',
+              'bg-danger': task.priority == 'high'}">{{task.priority}}</span>
+            </td>
+
+           
+            <td >
+                <span [ngClass]="{'bi-play-fill': task.status == 'pending',
+                'bi-check-lg': task.status == 'in-progress',
+                'bi-arrow-return-right': task.status == 'completed'}"></span>
+               
+                <span [ngClass]="{
+                'text-danger fw-bold': task.status == 'pending',
+                'text-primary fw-bold': task.status == 'in-progress',
+                'text-success fw-bold': task.status == 'completed'}">{{task.status}}</span> 
+            </td>
+            <td>{{ task.dueAt | date: 'dd/MM/yyyy'}}</td>
+            <td><i class="bi-pencil-square"></i>
+                <i class="bi-trash"></i></td>
           </tr>
         }
 

@@ -3,7 +3,7 @@ export type TaskPriority = "high" | "medium" | "low"
 export type TaskStatus = "in-progress" | "pending" | "completed"
 export type Task = {
     id:String,
-    title:String,
+    title:string,
     description: String,
     priority: TaskPriority,
     status: TaskStatus,
