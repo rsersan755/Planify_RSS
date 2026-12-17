@@ -10,4 +10,14 @@ import { TruncatePipe } from '../../../pipes/truncate.pipe';
 })
 export class TasklistComponent {
 
+  
+
+  buscarTarea(evento:Event):void{
+    const capturar = evento.target as HTMLInputElement;
+    const valorbusqueda = capturar.value;
+    console.log()
+  }
+
+
+
 }

@@ -45,6 +45,12 @@ OPCION4
 
 <!--10/12/26-->
 <!--op 1-->
+<div class="input-group mb-3">
+  <span class="input-group-text" id="basic-addon1">Buscar Tareas</span>
+  <input (keyup)="buscarTarea($event)" type="text" class="form-control" placeholder="Introduce contenido..." aria-label="Username" aria-describedby="basic-addon1">
+</div>
+
+
 <ng-container *ngIf="tasks.length > 0;else hay">
 <table border="2" >
     <tr align="center">
@@ -141,7 +147,7 @@ el style sirve para darle estilo de css con clave valor,devuelve string
 
 <div class="container">
 
-  @if (tasks.length > 0) {
+  @if (taskfilter.length > 0) {
     <table class="table table-striped">
       <thead>
         <tr>
@@ -155,7 +161,7 @@ el style sirve para darle estilo de css con clave valor,devuelve string
       </thead>
       <tbody>
 
-        @for (task of tasks; track task.id) {
+        @for (task of taskfilter; track task.id) {
           <tr [ngStyle]="{'text-decoration:line-through': task.status == 'completed'}">
             <td>{{ task.title }}</td>
             <td>{{ task.description }}</td>
@@ -271,7 +277,7 @@ el style sirve para darle estilo de css con clave valor,devuelve string
 
 <div class="container">
 
-  @if (tasks.length > 0) {
+  @if (taskfilter.length > 0) {
     <table class="table table-striped">
       <thead>
         <tr>
@@ -285,10 +291,10 @@ el style sirve para darle estilo de css con clave valor,devuelve string
       </thead>
       <tbody>
 
-        @for (task of tasks; track task.id) {
-          <tr [ngStyle]="{'text-decoration:line-through': task.status == 'completed'}">
+        @for (task of taskfilter; track task.id) {
+          <tr [ngStyle]="{'text-decoration':task.status == 'completed'?'line-through':'none' }">
             <td>{{ task.title | titlecase}}</td>
-            <td>{{ task.description | truncate }}</td>
+            <td>{{ task.description }}</td>
 
             
             

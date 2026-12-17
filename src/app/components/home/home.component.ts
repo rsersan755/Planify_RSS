@@ -67,6 +67,18 @@ export class HomeComponent {
     return task.priority == 'high'?'bold':'normal'
   }
 
+  taskfilter = structuredClone(this.tasks);
+  
+   buscarTarea(evento:Event):void{
+    const capturar = evento.target as HTMLInputElement;
+    const valorbusqueda = capturar.value;
+    
+    this.taskfilter = this.tasks.filter((a)=>{return a.title.includes(valorbusqueda)})
+    
+    
+
+  }
+
   //TUBERIAS:
   fecha = new Date()
   
